@@ -1,0 +1,491 @@
+/* 기본 스타일 리셋 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    max-width: 100%;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 헤더 스타일 */
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    position: relative;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    font-weight: 400;
+    margin-left: 0;
+    margin-top: 0.1em;
+}
+
+/* 메인 콘텐츠 */
+.main-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 6px 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(8px);
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* 게임 정보 */
+.game-info {
+    margin-bottom: 20px;
+}
+
+.info-container {
+    display: flex;
+    gap: 1px;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.header-flex {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    background: rgba(255,255,255,0.95);
+    padding: 10px 12px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    margin-bottom: 8px;
+    width: 100%;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.header-center {
+    flex: 0.7 1 0;
+    min-width: 0;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-board-group {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+    flex: 1 1 0;
+    min-width: 220px;
+}
+
+.score-time-instructions-center {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0px;
+    width: 100%;
+}
+
+.score-board {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    gap: 8px;
+    line-height: 1;
+}
+
+.score-item {
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 60px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 54px;
+}
+
+.score-item:hover {
+    transform: translateY(-3px);
+}
+
+.score-label {
+    font-size: inherit;
+    font-weight: 500;
+    line-height: 1;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.score-board span {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+
+.score-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* 게임 영역 */
+.game-area {
+    margin-top: 0;
+    height: 100%;
+    min-height: 200px;
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    border-radius: 15px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.food-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+}
+
+.food-item {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: bounce 2s infinite;
+}
+
+.food-item:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.food-item.healthy {
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    color: white;
+}
+
+.food-item.unhealthy {
+    background: linear-gradient(135deg, #e17055, #d63031);
+    color: white;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-5px);
+    }
+    60% {
+        transform: translateY(-4px);
+    }
+}
+
+/* 게임 시작 버튼 - 화면 중앙 바운스 */
+.start-btn-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.start-btn-wrapper.hidden {
+    display: none;
+}
+
+#startBtn {
+    width: 160px;
+    height: 56px;
+    margin: 0;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-bounce {
+    animation: startBtnBounce 1.5s ease-in-out infinite;
+}
+
+.btn-bounce:hover {
+    animation-play-state: paused;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes startBtnBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-14px);
+    }
+    60% {
+        transform: translateY(-8px);
+    }
+}
+
+.controls {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.35rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+    display: inline-block;
+    margin: 0 8px;
+    flex-shrink: 0;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    color: white;
+}
+
+.btn-reset {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 게임 방법 */
+.instructions {
+    flex: 1;
+    margin-left: 8px;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.instructions p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    margin: 15% auto;
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.modal-content p {
+    color: #555;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+}
+
+/* 반응형 디자인 - 가로 고정 */
+@media (max-width: 768px) {
+    .header-top-flex {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+    .instructions p {
+        font-size: 0.85rem;
+    }
+    .header-top-flex > .score-board {
+        width: 105px;
+        min-width: 105px;
+        height: 44px;
+        padding: 0 6px;
+        font-size: 1rem;
+        gap: 6px;
+    }
+    .header-top-flex > .score-board {
+        gap: 12px;
+    }
+    .food-item {
+        width: 110px;
+        height: 110px;
+        font-size: 2.8rem;
+    }
+}
+
+/* 애니메이션 효과 */
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 포인트 효과 */
+.point-effect {
+    position: absolute;
+    color: #00b894;
+    font-weight: bold;
+    font-size: 1.5rem;
+    pointer-events: none;
+    animation: pointFloat 1s ease-out forwards;
+}
+
+@keyframes pointFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+.header-controls {
+    display: flex;
+    gap: 0px;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.header-top-flex {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+/* 점수, 시간 동일 크기 */
+.header-top-flex > .score-board {
+    width: 135px;
+    min-width: 135px;
+    height: 50px;
+    padding: 0 10px;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    line-height: 1;
+}
+
+.header-top-flex > .score-board {
+    gap: 18px;
+}

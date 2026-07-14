@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>건강&amp;영양교실</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header-flex">
+            <div class="header-top-flex">
+                <div class="score-board">
+                    <span class="score-label">점수</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="score-board">
+                    <span class="score-label">시간</span>
+                    <span id="time">30</span>
+                </div>
+                <div class="instructions">
+                    <p>건강에 좋지 않은 음식을 피해서 몸에 좋은 음식을 찾아서 누르세요!</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="game-area">
+                <div class="start-btn-wrapper" id="startBtnWrapper">
+                    <button class="btn btn-primary btn-bounce" id="startBtn">게임 시작</button>
+                </div>
+                <div class="food-container" id="foodContainer">
+                    <!-- 음식들이 여기에 동적으로 생성됩니다 -->
+                </div>
+            </div>
+
+        </main>
+
+        <div class="modal" id="gameOverModal">
+            <div class="modal-content">
+                <h2>게임 종료!</h2>
+                <p>최종 점수: <span id="finalScore">0</span></p>
+                <button class="btn btn-primary" id="playAgainBtn">다시하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
